@@ -9,24 +9,24 @@
 let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    x86_64-linux = "1d3ygcjg16dfcwzwl903jxwk2w4qn5lsqix0wx9kks454jl64x9g";
-    armv6l-linux = "0rp85mjj9gzaihji7w23b8wmlf1c6s98bjb0mj693srv25jpwr2v";
-    aarch64-linux = "125r8jb5d31805ygr1lhmgczsv8xwrkm1nyrdn4nrphf2zsmn5ip";
-    x86_64-darwin = "0mg2fyqbakksn1phiiszd2234f86gix88bpasrakdkphmakh7sin";
-    aarch64-darwin = "12bgbp0jrwyp2diqmfcj98mlvdrhjrcidb1sf50jdbq93mrds7f1";
+    x86_64-linux = "1vi2yz4znlhabp86jm59y38gg26rcvvx6np8ddgjlbjyrmxxai87";
+    armv6l-linux = "1796aqi8162nppb6mhn59fvz9h71sq2cki0n3743gmi6i5f9m6xn";
+    aarch64-linux = "0393jcab3gzirfqb9wpp6vwp9ilrm21081z61cr0s1ymjam0x8nl";
+    x86_64-darwin = "1ycnlac1yih8s5lr3i9calxh88rabfx8811rhp54b9v5x6h9fw8j";
+    aarch64-darwin = "0sln19d56c22qd232dn1qdxn46ip71b0b6pia6fb28mm3rq8y8ml";
   };
 
   urlMap = {
-    x86_64-linux = "https://github.com/babarot/gomi/releases/download/v1.11.0/gomi_Linux_x86_64.tar.gz";
-    armv6l-linux = "https://github.com/babarot/gomi/releases/download/v1.11.0/gomi_Linux_armv6.tar.gz";
-    aarch64-linux = "https://github.com/babarot/gomi/releases/download/v1.11.0/gomi_Linux_arm64.tar.gz";
-    x86_64-darwin = "https://github.com/babarot/gomi/releases/download/v1.11.0/gomi_Darwin_x86_64.tar.gz";
-    aarch64-darwin = "https://github.com/babarot/gomi/releases/download/v1.11.0/gomi_Darwin_arm64.tar.gz";
+    x86_64-linux = "https://github.com/babarot/gomi/releases/download/v1.12.0/gomi_Linux_x86_64.tar.gz";
+    armv6l-linux = "https://github.com/babarot/gomi/releases/download/v1.12.0/gomi_Linux_armv6.tar.gz";
+    aarch64-linux = "https://github.com/babarot/gomi/releases/download/v1.12.0/gomi_Linux_arm64.tar.gz";
+    x86_64-darwin = "https://github.com/babarot/gomi/releases/download/v1.12.0/gomi_Darwin_x86_64.tar.gz";
+    aarch64-darwin = "https://github.com/babarot/gomi/releases/download/v1.12.0/gomi_Darwin_arm64.tar.gz";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "gomi";
-  version = "1.11.0";
+  version = "1.12.0";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
