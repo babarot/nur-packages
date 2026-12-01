@@ -9,22 +9,22 @@
 let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    x86_64-linux = "06d83k0c6081gc0x276p4fqg8hhsp6d3qpw0svsnadypkx5d1pjv";
-    aarch64-linux = "1l5qm29r0rmgfg29gbn942rqpsjlz998qvmrq8rrr7zw0q6spw28";
-    x86_64-darwin = "1mkgid6c1f07vl1s8pccfdjh32bm13rchvm8q8m84cvfzhclrfw1";
-    aarch64-darwin = "0xns9kv55y7w6x93fmsp6lpid33hr6z339hz29ad0v5w2zrsgg4f";
+    x86_64-linux = "0rscs9i3hf87v1k8ikjrqdqmsfc39hdbqgy6fmr89kwnyzbysphd";
+    aarch64-linux = "1z6n8400mp3ca7xlh5b931ags53ys1srnznxrhcxf8g0rz0w4xd7";
+    x86_64-darwin = "1d819aybcsy5a0l68r6c0k86vf3rkx3bl60gc60ggk1bryfykz7k";
+    aarch64-darwin = "0jf4jc2lziskmagskg4hjmmpqvi4pdzp01i4f3q18ard6sn527wb";
   };
 
   urlMap = {
-    x86_64-linux = "https://github.com/babarot/syno/releases/download/v0.5.1/syno_linux_amd64.tar.gz";
-    aarch64-linux = "https://github.com/babarot/syno/releases/download/v0.5.1/syno_linux_arm64.tar.gz";
-    x86_64-darwin = "https://github.com/babarot/syno/releases/download/v0.5.1/syno_darwin_amd64.tar.gz";
-    aarch64-darwin = "https://github.com/babarot/syno/releases/download/v0.5.1/syno_darwin_arm64.tar.gz";
+    x86_64-linux = "https://github.com/babarot/syno/releases/download/v0.6.0/syno_linux_amd64.tar.gz";
+    aarch64-linux = "https://github.com/babarot/syno/releases/download/v0.6.0/syno_linux_arm64.tar.gz";
+    x86_64-darwin = "https://github.com/babarot/syno/releases/download/v0.6.0/syno_darwin_amd64.tar.gz";
+    aarch64-darwin = "https://github.com/babarot/syno/releases/download/v0.6.0/syno_darwin_arm64.tar.gz";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "syno";
-  version = "0.5.1";
+  version = "0.6.0";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
@@ -44,7 +44,7 @@ stdenvNoCC.mkDerivation {
   '';
 
   meta = {
-    description = "Find the Synology NAS on your network and check on it from the terminal";
+    description = "Understand your Synology NAS with a CLI for people and an MCP server for AI agents";
     homepage = "https://github.com/babarot/syno";
     license = lib.licenses.mit;
     mainProgram = "syno";
