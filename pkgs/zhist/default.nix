@@ -9,22 +9,22 @@
 let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    x86_64-linux = "1ndx4p7alqbl9ai67klvsvi5c1v7bf0l4a85n041bkpjbnb4aq9i";
-    aarch64-linux = "022kf6wnmfi2zbwnbzs3wvadixhbjlviv6hq8ncvvai175fgpayr";
-    x86_64-darwin = "0wg3xiazwmyghksn0fcfafjm88zb9gazgxf2acmhvpjnrsvc1jr6";
-    aarch64-darwin = "1dvaq8g7s90w9gjq5hd75d4kc7wyifcw36vpqdi3zqxjwza087qi";
+    x86_64-linux = "13m62x6ildf4xqajx1dcf529xlrxyyd1j62mdgr5f5h9yrbj6n35";
+    aarch64-linux = "182niicyyvpmjwfsird44as1spa5hyy0wqp0h5x23i60w9nln75s";
+    x86_64-darwin = "0cxg6hx3qqp7qy1im5w59cmd5xy9pf7rajwbikh0ppfvald8w84j";
+    aarch64-darwin = "1nsa4innj1nz9wy3kf6skmlk85c2r7f34wd5hd79sl2xw50xn5v2";
   };
 
   urlMap = {
-    x86_64-linux = "https://github.com/babarot/zsh-history/releases/download/v0.3.0/zhist_Linux_x86_64.tar.gz";
-    aarch64-linux = "https://github.com/babarot/zsh-history/releases/download/v0.3.0/zhist_Linux_arm64.tar.gz";
-    x86_64-darwin = "https://github.com/babarot/zsh-history/releases/download/v0.3.0/zhist_Darwin_x86_64.tar.gz";
-    aarch64-darwin = "https://github.com/babarot/zsh-history/releases/download/v0.3.0/zhist_Darwin_arm64.tar.gz";
+    x86_64-linux = "https://github.com/babarot/zsh-history/releases/download/v0.4.0/zhist_Linux_x86_64.tar.gz";
+    aarch64-linux = "https://github.com/babarot/zsh-history/releases/download/v0.4.0/zhist_Linux_arm64.tar.gz";
+    x86_64-darwin = "https://github.com/babarot/zsh-history/releases/download/v0.4.0/zhist_Darwin_x86_64.tar.gz";
+    aarch64-darwin = "https://github.com/babarot/zsh-history/releases/download/v0.4.0/zhist_Darwin_arm64.tar.gz";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "zhist";
-  version = "0.3.0";
+  version = "0.4.0";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
