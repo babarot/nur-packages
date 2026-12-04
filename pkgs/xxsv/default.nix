@@ -9,22 +9,22 @@
 let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    x86_64-linux = "09z0akkh8k7ckljm5ayr33s6icqh3k8bic3sbik00nln7wc8v0zx";
-    aarch64-linux = "1av7f7bm6wx8lzmq4di81f3ygl4fz8mwyxlh3jm8cb3vsq41djg2";
-    x86_64-darwin = "11gv93jz2yavh63slpkf00whx1ni15h0x42633b7nswpfww6xrys";
-    aarch64-darwin = "14d0yj9ar5zyj07hhysqy6w7vszimabiacrdlrwjc4yavhv8adlr";
+    x86_64-linux = "1ay5ygygyd80bnb38z7p10b8wkg7yimsn4r4f7wdmvbgnss3183z";
+    aarch64-linux = "1nsdphhzgv5anpd1hy4ffgf414xmgbqiw59yw45ar2nj8shkwp0n";
+    x86_64-darwin = "0c6qaf5ibybifs45jsbmipflnp2d8gdd360l3kqiyh4gavgz065r";
+    aarch64-darwin = "0izi35kl6kdi1d2s0vxqvvkgvzwihf68in0k35m9wc6i0cryfbdy";
   };
 
   urlMap = {
-    x86_64-linux = "https://github.com/babarot/xxsv/releases/download/v0.2.0/xxsv_linux_amd64.tar.gz";
-    aarch64-linux = "https://github.com/babarot/xxsv/releases/download/v0.2.0/xxsv_linux_arm64.tar.gz";
-    x86_64-darwin = "https://github.com/babarot/xxsv/releases/download/v0.2.0/xxsv_darwin_amd64.tar.gz";
-    aarch64-darwin = "https://github.com/babarot/xxsv/releases/download/v0.2.0/xxsv_darwin_arm64.tar.gz";
+    x86_64-linux = "https://github.com/babarot/xxsv/releases/download/v0.3.0/xxsv_linux_amd64.tar.gz";
+    aarch64-linux = "https://github.com/babarot/xxsv/releases/download/v0.3.0/xxsv_linux_arm64.tar.gz";
+    x86_64-darwin = "https://github.com/babarot/xxsv/releases/download/v0.3.0/xxsv_darwin_amd64.tar.gz";
+    aarch64-darwin = "https://github.com/babarot/xxsv/releases/download/v0.3.0/xxsv_darwin_arm64.tar.gz";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "xxsv";
-  version = "0.2.0";
+  version = "0.3.0";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
