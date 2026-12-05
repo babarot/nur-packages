@@ -9,22 +9,22 @@
 let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    x86_64-linux = "0lags4bvgfjxqay1vbjfqil08i0flzq12k9pygajydzhz4b99fnv";
-    aarch64-linux = "1d9d6ncmc0lvxgyx44cjbpdbkywkwxq4qpwicfwjlz8zv23w7hx3";
-    x86_64-darwin = "0b4faikiz5rhs9m6h0aaz11md7r2rlg946cf5ijpwjb5h4w41qq6";
-    aarch64-darwin = "0y1d7jjnh4dkjmhbsl6plib7b66papmchnnfmhqmixcashpd5xfr";
+    x86_64-linux = "08v4k074q8n2h1h0hyw4d2gh0miw212w62x22j20idcwqxsxq8wi";
+    aarch64-linux = "1wq0l4dkrcxkv2rmyj72yzxk118f29lv9jzxa1wlj34iy6x09ij5";
+    x86_64-darwin = "1k1a5agk2b8ib8fl3klvv7vcbbhxdzc64iccw6sd8wc2vhi1xxqw";
+    aarch64-darwin = "0hiyg4g9z782c9fgj080jr8hlxcb0md7n1zwg9vxmn4206nkb11v";
   };
 
   urlMap = {
-    x86_64-linux = "https://github.com/babarot/gh-mini/releases/download/v0.4.0/gh-mini_linux_amd64.tar.gz";
-    aarch64-linux = "https://github.com/babarot/gh-mini/releases/download/v0.4.0/gh-mini_linux_arm64.tar.gz";
-    x86_64-darwin = "https://github.com/babarot/gh-mini/releases/download/v0.4.0/gh-mini_darwin_amd64.tar.gz";
-    aarch64-darwin = "https://github.com/babarot/gh-mini/releases/download/v0.4.0/gh-mini_darwin_arm64.tar.gz";
+    x86_64-linux = "https://github.com/babarot/gh-mini/releases/download/v0.5.0/gh-mini_linux_amd64.tar.gz";
+    aarch64-linux = "https://github.com/babarot/gh-mini/releases/download/v0.5.0/gh-mini_linux_arm64.tar.gz";
+    x86_64-darwin = "https://github.com/babarot/gh-mini/releases/download/v0.5.0/gh-mini_darwin_amd64.tar.gz";
+    aarch64-darwin = "https://github.com/babarot/gh-mini/releases/download/v0.5.0/gh-mini_darwin_arm64.tar.gz";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "gh-mini";
-  version = "0.4.0";
+  version = "0.5.0";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
