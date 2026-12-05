@@ -9,22 +9,22 @@
 let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    x86_64-linux = "0rscs9i3hf87v1k8ikjrqdqmsfc39hdbqgy6fmr89kwnyzbysphd";
-    aarch64-linux = "1z6n8400mp3ca7xlh5b931ags53ys1srnznxrhcxf8g0rz0w4xd7";
-    x86_64-darwin = "1d819aybcsy5a0l68r6c0k86vf3rkx3bl60gc60ggk1bryfykz7k";
-    aarch64-darwin = "0jf4jc2lziskmagskg4hjmmpqvi4pdzp01i4f3q18ard6sn527wb";
+    x86_64-linux = "1z6ch2phcn1az0agp0v977n9ky5sxhgk22c80qm4ak5jbd253x4s";
+    aarch64-linux = "1va3hcda21f3ylhdk3x7ddyhpch7x943bdgja3q1nzwmyk17mis8";
+    x86_64-darwin = "1b5y0gwm3i55l32xlxr8c5yi7202mvnlx5fvzz7andpg29vlkqfv";
+    aarch64-darwin = "1xls48vdga9qri25nnkn52wbdblc0f5zph8fi0fxw9mlh51hvamj";
   };
 
   urlMap = {
-    x86_64-linux = "https://github.com/babarot/syno/releases/download/v0.6.0/syno_linux_amd64.tar.gz";
-    aarch64-linux = "https://github.com/babarot/syno/releases/download/v0.6.0/syno_linux_arm64.tar.gz";
-    x86_64-darwin = "https://github.com/babarot/syno/releases/download/v0.6.0/syno_darwin_amd64.tar.gz";
-    aarch64-darwin = "https://github.com/babarot/syno/releases/download/v0.6.0/syno_darwin_arm64.tar.gz";
+    x86_64-linux = "https://github.com/babarot/syno/releases/download/v0.7.0/syno_linux_amd64.tar.gz";
+    aarch64-linux = "https://github.com/babarot/syno/releases/download/v0.7.0/syno_linux_arm64.tar.gz";
+    x86_64-darwin = "https://github.com/babarot/syno/releases/download/v0.7.0/syno_darwin_amd64.tar.gz";
+    aarch64-darwin = "https://github.com/babarot/syno/releases/download/v0.7.0/syno_darwin_arm64.tar.gz";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "syno";
-  version = "0.6.0";
+  version = "0.7.0";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
