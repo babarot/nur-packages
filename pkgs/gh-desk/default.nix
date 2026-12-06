@@ -9,22 +9,22 @@
 let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    x86_64-linux = "1w9drps9w452wy6nw2jhc1rx7pjfr814kmdjwg2mcmqjipyymm33";
-    aarch64-linux = "0fawndmvgi87xybzpf5b4vfd4kcc7bs43yllb830sw5xm6dmz0nm";
-    x86_64-darwin = "0w9fgvbqc2f63rh1d0lhv4sh0ljimyqmbm2vn0gx9r84hkk9gxch";
-    aarch64-darwin = "0sxnvxixjaqjal97m2r11smi6gw04pzw7aidi8l88x2mh78g235n";
+    x86_64-linux = "10izg4clbn6pzzhwy1c3a6xhdbjw47g14490cf8jaw3ji0nrp4h9";
+    aarch64-linux = "0vsk2mflqvs6yf6inxwp2lrsz6inibfdrgygi7rfmvzq45d1pyg4";
+    x86_64-darwin = "00javphvj4jqv939nq139pbs0y1grgsjd0aj796rwqd70qvjgl4h";
+    aarch64-darwin = "03nk1pjpnc6mxdl3naki3y9n44c00a0xvdbmxjcq6hhg3j69b0yv";
   };
 
   urlMap = {
-    x86_64-linux = "https://github.com/babarot/gh-desk/releases/download/v0.21.1/gh-desk_linux_amd64.tar.gz";
-    aarch64-linux = "https://github.com/babarot/gh-desk/releases/download/v0.21.1/gh-desk_linux_arm64.tar.gz";
-    x86_64-darwin = "https://github.com/babarot/gh-desk/releases/download/v0.21.1/gh-desk_darwin_amd64.tar.gz";
-    aarch64-darwin = "https://github.com/babarot/gh-desk/releases/download/v0.21.1/gh-desk_darwin_arm64.tar.gz";
+    x86_64-linux = "https://github.com/babarot/gh-desk/releases/download/v0.22.0/gh-desk_linux_amd64.tar.gz";
+    aarch64-linux = "https://github.com/babarot/gh-desk/releases/download/v0.22.0/gh-desk_linux_arm64.tar.gz";
+    x86_64-darwin = "https://github.com/babarot/gh-desk/releases/download/v0.22.0/gh-desk_darwin_amd64.tar.gz";
+    aarch64-darwin = "https://github.com/babarot/gh-desk/releases/download/v0.22.0/gh-desk_darwin_arm64.tar.gz";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "gh-desk";
-  version = "0.21.1";
+  version = "0.22.0";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
