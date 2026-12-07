@@ -27,7 +27,6 @@ Every package installs the prebuilt binary of a release. Nothing here is built f
 | [c-c-statusline](https://github.com/babarot/c-c-statusline) | `c-c-statusline` | The tool's release workflow | `deno compile`, dynamically linked |
 | [changed-objects](https://github.com/babarot/changed-objects) | `changed-objects` | GoReleaser | Go, statically linked |
 | [claude-recall](https://github.com/babarot/claude-recall) | `recall` | GoReleaser | Go, statically linked |
-| [drop](https://github.com/babarot/drop) | `drop` | GoReleaser | `bun build --compile`, dynamically linked |
 | [enter](https://github.com/babarot/enter) | `enter` | GoReleaser | Go, statically linked |
 | [gh-desk](https://github.com/babarot/gh-desk) | `gh-desk` | GoReleaser | Go, statically linked |
 | [gh-infra](https://github.com/babarot/gh-infra) | `gh-infra` | GoReleaser | Go, statically linked |
