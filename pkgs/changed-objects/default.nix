@@ -9,24 +9,24 @@
 let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    x86_64-linux = "14l7b8w8sqa5cbhr3ryvxxyp7f806yjrbvnv1fhngz9w6pvm6af8";
-    armv6l-linux = "0y6n4ail2y7zjp4ij68qn9fcilqplxpdbywpbn9yn6h30hfnfgpb";
-    aarch64-linux = "1jvqi3ym2j0xw6d84x49xh086a65fw8wdmdijrclfyz35i4s05j6";
-    x86_64-darwin = "07ivd017ma2034iy901y3gi1f8rm2ykn7j2q8dsilkrvgzhzkbfi";
-    aarch64-darwin = "0vhkvxfr3s71458lgd1mmmqz97qyrvca99q649dqx7ap200wpw29";
+    x86_64-linux = "1vzy1s468x3jcm45rgpi2fb5i46f1rar9vwjrlrlk3wwh0l1kp96";
+    armv6l-linux = "0bkw7p8psjlba9vfxi7mczpnllqafdfazs5q1vbfjzy4z2gmqbfh";
+    aarch64-linux = "0zzrnxk2lhy29sl2v2j6fjbhlph3yh5s3702j0v5q1laz9vnik8f";
+    x86_64-darwin = "19mxw999di3h8g5j2njiza5kj92f72kxghs030v711bh7ni64193";
+    aarch64-darwin = "1vkgpf8g2jvljiv0g5m11xpzbm15wph47iffaa0nnqqm7xjszslv";
   };
 
   urlMap = {
-    x86_64-linux = "https://github.com/babarot/changed-objects/releases/download/v0.3.13/changed-objects_Linux_x86_64.tar.gz";
-    armv6l-linux = "https://github.com/babarot/changed-objects/releases/download/v0.3.13/changed-objects_Linux_armv6.tar.gz";
-    aarch64-linux = "https://github.com/babarot/changed-objects/releases/download/v0.3.13/changed-objects_Linux_arm64.tar.gz";
-    x86_64-darwin = "https://github.com/babarot/changed-objects/releases/download/v0.3.13/changed-objects_Darwin_x86_64.tar.gz";
-    aarch64-darwin = "https://github.com/babarot/changed-objects/releases/download/v0.3.13/changed-objects_Darwin_arm64.tar.gz";
+    x86_64-linux = "https://github.com/babarot/changed-objects/releases/download/v0.3.14/changed-objects_Linux_x86_64.tar.gz";
+    armv6l-linux = "https://github.com/babarot/changed-objects/releases/download/v0.3.14/changed-objects_Linux_armv6.tar.gz";
+    aarch64-linux = "https://github.com/babarot/changed-objects/releases/download/v0.3.14/changed-objects_Linux_arm64.tar.gz";
+    x86_64-darwin = "https://github.com/babarot/changed-objects/releases/download/v0.3.14/changed-objects_Darwin_x86_64.tar.gz";
+    aarch64-darwin = "https://github.com/babarot/changed-objects/releases/download/v0.3.14/changed-objects_Darwin_arm64.tar.gz";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "changed-objects";
-  version = "0.3.13";
+  version = "0.3.14";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
@@ -46,6 +46,7 @@ stdenvNoCC.mkDerivation {
   meta = {
     description = "Get changed objects in Git commit";
     homepage = "https://github.com/babarot/changed-objects";
+    license = lib.licenses.mit;
     mainProgram = "changed-objects";
 
     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
