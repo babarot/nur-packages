@@ -9,22 +9,22 @@
 let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    x86_64-linux = "0nhif1kzs9gjk06qw1rrp0vvnnrd033lilk8s0dz5l1bw6dm9vps";
-    aarch64-linux = "1dhnqcb65v8w3y334rirsrlnr7scvyw0l7nxxhyhkmljblg2vxmg";
-    x86_64-darwin = "1ayg05p3bvg84aigcy7db6z574mzm5yfm628cs1y43xg3xnjvzlg";
-    aarch64-darwin = "06c7akk86d5vj0schmfhzmh54hh46yj30qmz69s96fh8zy5qz4aa";
+    x86_64-linux = "05462bcdiw23ynj3jgjdg0kcfl117wxn1bq6p3ralli1qhqniicj";
+    aarch64-linux = "13kziqcaj3xpkaifmzm5wyxfav7nfr8wy6w8dalggc6dj6gxrkx1";
+    x86_64-darwin = "00c9xkiwr77jqmbh74wcmc0yng9wpqqz49bn34bcmlb4fi421dry";
+    aarch64-darwin = "105n95shrsnfy9rrbkqn8060yrh91y376cpigf6xaw7a4s3jxh1x";
   };
 
   urlMap = {
-    x86_64-linux = "https://github.com/babarot/regomark/releases/download/v0.5.0/regomark_linux_amd64.tar.gz";
-    aarch64-linux = "https://github.com/babarot/regomark/releases/download/v0.5.0/regomark_linux_arm64.tar.gz";
-    x86_64-darwin = "https://github.com/babarot/regomark/releases/download/v0.5.0/regomark_darwin_amd64.tar.gz";
-    aarch64-darwin = "https://github.com/babarot/regomark/releases/download/v0.5.0/regomark_darwin_arm64.tar.gz";
+    x86_64-linux = "https://github.com/babarot/regomark/releases/download/v0.6.0/regomark_linux_amd64.tar.gz";
+    aarch64-linux = "https://github.com/babarot/regomark/releases/download/v0.6.0/regomark_linux_arm64.tar.gz";
+    x86_64-darwin = "https://github.com/babarot/regomark/releases/download/v0.6.0/regomark_darwin_amd64.tar.gz";
+    aarch64-darwin = "https://github.com/babarot/regomark/releases/download/v0.6.0/regomark_darwin_arm64.tar.gz";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "regomark";
-  version = "0.5.0";
+  version = "0.6.0";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
