@@ -1,0 +1,40 @@
+name: README
+
+# GoReleaser and the release workflows of the tools push to main directly,
+# so the Packages table is rewritten after their pushes rather than by them
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - pkgs/**
+      - .github/scripts/update-readme.sh
+  workflow_dispatch:
+
+# Two releases in a row would otherwise race to push the README
+concurrency:
+  group: readme
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
+      - name: Rewrite the Packages table
+        run: .github/scripts/update-readme.sh
+      - name: Commit and push if it changed
+        run: |
+          git diff --quiet README.md && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'README: update the Packages table' README.md
+          # A bot may have pushed a release since the checkout; its push
+          # starts a run of its own that regenerates the table, so a rebase
+          # is enough here
+          git pull --rebase origin main
+          git push origin HEAD:main
