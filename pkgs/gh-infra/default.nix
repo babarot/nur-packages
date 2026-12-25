@@ -9,22 +9,22 @@
 let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    x86_64-linux = "05v8srkpkz6r90z769pnx33jmm5yyv2874b5fnmwy5c8481xam3d";
-    aarch64-linux = "0gbv3c7rk4wsy7x03vwys1d4asdgnvwkwa36f3z1ppq3xpj621kb";
-    x86_64-darwin = "15a3zmlh9nazwimgdw8x1a9zcm5nm2z8d2g0ksbv2gwplfdzj9iw";
-    aarch64-darwin = "0802gglhpl756d90iwag8rkip54b1k02lh1zv263y8xvkvwbbldc";
+    x86_64-linux = "1bz01nx7yjav58r7xx8xmvqc2cgchgcvm5m3ycsf4shjb9zmkyv1";
+    aarch64-linux = "0cacrzdvrynic63dk9pjasy9ayabhdf9bbwvwkp4dbwfl39rb1ya";
+    x86_64-darwin = "09vs80p2lwli6a6i7sxw7lhgawnasaxffwh0b42y2q2lckg32x4k";
+    aarch64-darwin = "0sdwga9qsr3lid0ah6kwjijzlms474wzavcf4vx27znm42xf5r3l";
   };
 
   urlMap = {
-    x86_64-linux = "https://github.com/babarot/gh-infra/releases/download/v0.25.0/gh-infra_linux_amd64.tar.gz";
-    aarch64-linux = "https://github.com/babarot/gh-infra/releases/download/v0.25.0/gh-infra_linux_arm64.tar.gz";
-    x86_64-darwin = "https://github.com/babarot/gh-infra/releases/download/v0.25.0/gh-infra_darwin_amd64.tar.gz";
-    aarch64-darwin = "https://github.com/babarot/gh-infra/releases/download/v0.25.0/gh-infra_darwin_arm64.tar.gz";
+    x86_64-linux = "https://github.com/babarot/gh-infra/releases/download/v0.26.0/gh-infra_linux_amd64.tar.gz";
+    aarch64-linux = "https://github.com/babarot/gh-infra/releases/download/v0.26.0/gh-infra_linux_arm64.tar.gz";
+    x86_64-darwin = "https://github.com/babarot/gh-infra/releases/download/v0.26.0/gh-infra_darwin_amd64.tar.gz";
+    aarch64-darwin = "https://github.com/babarot/gh-infra/releases/download/v0.26.0/gh-infra_darwin_arm64.tar.gz";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "gh-infra";
-  version = "0.25.0";
+  version = "0.26.0";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
