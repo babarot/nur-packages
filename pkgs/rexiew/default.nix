@@ -9,22 +9,22 @@
 let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    x86_64-linux = "1ydfzk79j81jdyrqzp3rxi1cf6mykc9fw1w77zzk63hmgk2wly6p";
-    aarch64-linux = "1k77sis3kzrjmccnyl3zd5ln6my1wnm54v6s6jp7xd5l3if0i2ja";
-    x86_64-darwin = "1838bb0wp4irkbd6k7hnz5rs3jj1xd1q75bv6jkrrfczksb966ys";
-    aarch64-darwin = "0x48rlwv9211cza8fsgpj737sah85a3wysxv0zwhzgapd5rca8wn";
+    x86_64-linux = "1ml13mi5swancayis13j90cnhxwkklfw6q22jy1516pg4y03gvyh";
+    aarch64-linux = "1kh4sim9p4v74sr7y6c3hglcv5mgsnfw1s2l7vng439h6iqk3ag1";
+    x86_64-darwin = "0bf8gvb9z07gp5g1njq0m4iz2lg8ai045hysqsxf4fikkdkk6m82";
+    aarch64-darwin = "1501x5r587xjlpinwqg7vh5m43ldjhrn483r4kab3dwbzqjkzb59";
   };
 
   urlMap = {
-    x86_64-linux = "https://github.com/babarot/rexiew/releases/download/v0.2.0/rexiew_linux_amd64.tar.gz";
-    aarch64-linux = "https://github.com/babarot/rexiew/releases/download/v0.2.0/rexiew_linux_arm64.tar.gz";
-    x86_64-darwin = "https://github.com/babarot/rexiew/releases/download/v0.2.0/rexiew_darwin_amd64.tar.gz";
-    aarch64-darwin = "https://github.com/babarot/rexiew/releases/download/v0.2.0/rexiew_darwin_arm64.tar.gz";
+    x86_64-linux = "https://github.com/babarot/rexiew/releases/download/v0.3.0/rexiew_linux_amd64.tar.gz";
+    aarch64-linux = "https://github.com/babarot/rexiew/releases/download/v0.3.0/rexiew_linux_arm64.tar.gz";
+    x86_64-darwin = "https://github.com/babarot/rexiew/releases/download/v0.3.0/rexiew_darwin_amd64.tar.gz";
+    aarch64-darwin = "https://github.com/babarot/rexiew/releases/download/v0.3.0/rexiew_darwin_arm64.tar.gz";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "rexiew";
-  version = "0.2.0";
+  version = "0.3.0";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
